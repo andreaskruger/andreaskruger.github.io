@@ -1,5 +1,7 @@
 # andreaskruger.github.io
 
+https://andreaskruger.github.io/
+
 A personal project portfolio with a welcome planet and a connected project map. The site uses plain HTML, a shared stylesheet, and JavaScript modules. Node.js handles repository metadata and packaging. There are no package dependencies to install.
 
 ## Repository layout
