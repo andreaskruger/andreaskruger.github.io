@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090b0d">
+    <meta name="description" content="Build a spacecraft feedback loop. Explore sensors, inertia, waypoint tracking, and PID control in an interactive flight lab.">
+    <title>Learn about control · Project space</title>
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/control.css">
+    <script type="module" src="../assets/js/control.js"></script>
+  </head>
+  <body class="control-page" data-motion="paused">
+    <a class="skip-link" href="#flight-controls">Skip to flight controls</a>
+    <div class="page">
+      <header class="header personal-header">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="wordmark" href="../" data-leave-space>
+            <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="14" ry="8" stroke="currentColor" stroke-width="1.3" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="2.3" fill="currentColor"/></svg>
+            <span>Back into space</span>
+          </a>
+          <a class="nav-link" href="../projects/">Project space</a>
+          <a class="nav-link" href="../about/" data-enter-about>About me</a>
+        </nav>
+        <p class="site-name">Andreas Axén Krüger</p>
+      </header>
+
+      <main class="control-main">
+        <div class="control-heading">
+          <div><p class="eyebrow">A small flight lab</p><h1>Learn about control<span class="full-stop">.</span></h1></div>
+          <p>Give a spacecraft a route.<br>Add measurements. Tune its response.</p>
+        </div>
+
+        <section class="lesson-bar" aria-label="Guided experiments">
+          <div><label for="lesson">Choose an experiment</label><select id="lesson"><option value="custom">Build your own feedback loop</option></select></div>
+          <p id="lesson-text">Start with a bare spacecraft. Add sensors and a controller, or try a guided example to see a working system.</p>
+          <button type="button" class="control-button" id="guided">Guided example <span aria-hidden="true">↗</span></button>
+        </section>
+
+        <div class="control-layout">
+          <section class="flight-column" aria-label="Spacecraft experiment">
+            <div class="flight-actions" id="flight-controls" tabindex="-1">
+              <button type="button" id="start" class="control-button primary" disabled>Start</button>
+              <button type="button" id="pause" class="control-button" disabled>Pause</button>
+              <button type="button" id="reset" class="control-button">Reset</button>
+              <button type="button" id="step" class="control-button">Step 0.1 s</button>
+              <button type="button" id="edit-route" class="control-button" aria-pressed="false">Add path</button>
+            </div>
+            <div class="path-toolbar" id="path-toolbar" role="group" aria-label="Waypoint editing">
+              <span id="waypoint-selection">Select a waypoint to remove it, or drag it to move it.</span>
+              <button type="button" class="control-button" id="remove-waypoint" disabled>Remove waypoint</button>
+              <button type="button" class="control-button" id="remove-all-waypoints">Remove all waypoints</button>
+            </div>
+            <div class="flight-stage" id="flight-stage">
+              <div class="stage-heading"><span class="stage-title">Orbital training ground</span><span id="run-state" class="state-pill">Preparing</span></div>
+              <canvas id="flight" tabindex="0" role="img" aria-label="Fixed angled view of the spacecraft, numbered waypoints, and asteroids. Use the waypoint list to edit the route with a keyboard." aria-describedby="arena-help">The visual simulation requires Canvas. The lesson descriptions and feedback explanation remain available below.</canvas>
+              <div id="flight-notice" class="flight-notice" hidden>
+                <p id="notice-text"></p>
+                <div><button type="button" id="show-impact">Show impact</button><button type="button" id="dismiss-notice">Dismiss</button></div>
+              </div>
+              <div class="stage-legend" aria-label="Trail legend"><span class="legend-actual">Actual motion</span><span class="legend-estimate">Craft estimate</span><span class="legend-previous">Previous attempt</span></div>
+            </div>
+            <p id="arena-help" class="control-note">Use Add path to place waypoints. Drag a point to move it, or select it and choose Remove waypoint. The craft passes through each point and stops at the last. Space pauses or resumes when the arena has focus; Delete removes the selected point. Coordinate editing is also available in the panel.</p>
+            <p id="status-message" class="control-message" role="status">Loading the flight lab…</p>
+            <noscript><p class="control-message">Enable JavaScript to run the flight lab. Sensors measure motion, a controller turns error into thrust, and inertia determines how the spacecraft responds.</p></noscript>
+
+            <div class="feedback-strip" aria-label="Feedback loop">
+              <span>Route</span><b aria-hidden="true">→</b><span id="flow-controller">No controller</span><b aria-hidden="true">→</b><span>Thrusters</span><b aria-hidden="true">→</b><span>Motion</span>
+              <span class="feedback-return" id="feedback-return">↳ No sensor feedback</span>
+            </div>
+            <section class="telemetry" aria-labelledby="telemetry-heading">
+              <div class="section-heading"><h2 id="telemetry-heading">See the difference</h2><span>Observer view</span></div>
+              <dl class="flight-metrics">
+                <div><dt>Position error, RMS</dt><dd id="metric-rms">0.00 m</dd></div>
+                <div><dt>Cross-track error</dt><dd id="metric-cross">0.00 m</dd></div>
+                <div><dt>Distance to final point</dt><dd id="metric-final">0.0 m</dd></div>
+                <div><dt>Speed</dt><dd id="metric-speed">0.00 m/s</dd></div>
+                <div><dt>Peak position error</dt><dd id="metric-peak">0.00 m</dd></div>
+                <div><dt>Time at thrust limits</dt><dd id="metric-saturation">0.0%</dd></div>
+              </dl>
+              <canvas id="plots" role="img" aria-label="Position error, speed, and thrust over time. Current values and run summaries are also presented as text."></canvas>
+              <p id="previous-summary" class="control-note">Reset keeps the previous attempt for comparison. The same disturbance and asteroid timing repeat on each run.</p>
+              <p id="event-summary" class="control-note"></p>
+              <details class="view-options"><summary>View options</summary><div>
+                <label><input type="checkbox" data-view="route" checked> Intended route</label>
+                <label><input type="checkbox" data-view="actual" checked> Actual trail</label>
+                <label><input type="checkbox" data-view="estimated" checked> Estimated trail</label>
+                <label><input type="checkbox" data-view="previous" checked> Previous attempt</label>
+                <label><input type="checkbox" data-view="velocity" checked> Velocity arrow</label>
+                <label><input type="checkbox" data-view="thrust" checked> Thrust arrows</label>
+                <label><input type="checkbox" data-view="bodies"> Collision outlines</label>
+              </div></details>
+            </section>
+          </section>
+
+          <aside class="control-panel" aria-label="Configure the spacecraft">
+            <details open class="config-card" id="sensor-card">
+              <summary><span>Add sensors</span><span class="card-count" id="sensor-count">0 connected</span></summary>
+              <fieldset data-lock><legend class="visually-hidden">Sensor selection</legend>
+                <label class="equipment"><input type="checkbox" data-setting="imu"><span><strong>IMU</strong><small>Acceleration and rotation. Integrated estimates drift.</small></span></label>
+                <label class="equipment"><input type="checkbox" data-setting="reference"><span><strong>Navigation reference</strong><small>A camera tracking known landmarks provides position and heading fixes.</small></span></label>
+              </fieldset>
+              <p class="sensor-readout" id="sensor-readout">No measurements. The craft cannot observe a disturbance.</p>
+              <details class="advanced"><summary>Sensor settings</summary><fieldset data-lock><legend class="visually-hidden">Sensor properties</legend>
+                <label class="setting-row">Noise level <input data-setting="noise" type="number" min="0" max="5" step="0.1" value="1"></label>
+                <label class="setting-row">IMU bias (m/s²) <input data-setting="bias" type="number" min="0" max="0.05" step="0.002" value="0.002"></label>
+                <label class="setting-row">Delay (s) <input data-setting="delay" type="number" min="0" max="0.3" step="0.01" value="0.05"></label>
+                <label class="setting-row">IMU rate (Hz) <input data-setting="imuRate" type="number" min="10" max="60" step="1" value="60"></label>
+                <label class="setting-row">Reference rate (Hz) <input data-setting="referenceRate" type="number" min="2" max="20" step="1" value="10"></label>
+                <label class="check-row"><input type="checkbox" data-setting="dropout"> Lose reference after 12 s</label>
+              </fieldset></details>
+            </details>
+
+            <details open class="config-card">
+              <summary><span>Add controller</span><span class="card-count" id="controller-count">Not installed</span></summary>
+              <fieldset data-lock><legend class="visually-hidden">Controller selection</legend><label class="equipment"><input type="checkbox" data-setting="controller"><span><strong>PID controller</strong><small>Uses measurements to correct the planned thrust.</small></span></label></fieldset>
+              <p id="feedback-status" class="control-note">Without a controller, Start applies a short launch impulse, then the craft coasts.</p>
+              <label class="preset-label" for="preset">Tuning preset</label>
+              <select id="preset"><option value="balanced">Balanced</option><option value="sluggish">Sluggish</option><option value="oscillating">Oscillating</option><option value="integral">Too much integral</option><option value="custom" disabled>Custom</option></select>
+              <fieldset id="gains"><legend class="visually-hidden">PID gains relative to the balanced preset</legend>
+                <label class="gain" for="gain-p"><span><strong>P</strong> Correct position <output id="out-p" for="gain-p">1.00</output></span><input id="gain-p" data-gain="p" type="range" min="0" max="3" step="0.01" value="1"></label>
+                <label class="gain" for="gain-d"><span><strong>D</strong> Dampen motion <output id="out-d" for="gain-d">1.00</output></span><input id="gain-d" data-gain="d" type="range" min="0" max="3" step="0.01" value="1"></label>
+                <label class="gain" for="gain-i"><span><strong>I</strong> Correct lasting offset <output id="out-i" for="gain-i">0.00</output></span><input id="gain-i" data-gain="i" type="range" min="0" max="3" step="0.01" value="0"></label>
+              </fieldset>
+              <details class="advanced"><summary>Controller details</summary><p id="gain-units" class="control-note"></p><p class="control-note">The nominal model stays at 500 kg. Thrust is limited, integral growth is bounded, and the controller receives estimates only.</p><fieldset data-lock><legend class="visually-hidden">Attitude tuning</legend>
+                <label class="setting-row">Heading P <input data-setting="headingP" type="number" min="0" max="3" step="0.1" value="1"></label>
+                <label class="setting-row">Heading D <input data-setting="headingD" type="number" min="0" max="3" step="0.1" value="1"></label>
+              </fieldset></details>
+            </details>
+
+            <details open class="config-card" id="path-card">
+              <summary><span>Waypoints</span><span class="card-count" id="path-count">3 points</span></summary>
+              <fieldset data-lock><legend class="visually-hidden">Edit route</legend>
+                <ol class="waypoint-list" id="waypoint-list"></ol>
+                <div class="coordinate-entry"><label>x (m)<input id="new-x" type="number" min="4" max="116" step="1" value="60"></label><label>y (m)<input id="new-y" type="number" min="4" max="76" step="1" value="40"></label><button type="button" id="add-coordinate">Add</button></div>
+                <div class="path-actions"><button type="button" id="undo-path">Undo</button><button type="button" id="clear-path">Remove all waypoints</button><button type="button" id="example-path">Load example</button></div>
+              </fieldset>
+              <p class="control-note" id="path-warning"></p>
+            </details>
+
+            <details class="config-card">
+              <summary><span>Spacecraft and surroundings</span></summary>
+              <fieldset data-lock><legend class="visually-hidden">Physical properties</legend>
+                <label class="setting-row">Mass (kg)<input data-setting="mass" type="number" min="250" max="1500" step="50" value="500"></label>
+                <label class="setting-row">Thrust limit (N)<input data-setting="thrust" type="number" min="500" max="3000" step="100" value="1500"></label>
+                <label class="preset-label" for="disturbance">Disturbance</label><select id="disturbance" data-setting="disturbance"><option value="push">Sideways push at 8 s</option><option value="constant">Constant force after 6 s</option><option value="none">None</option></select>
+                <label class="check-row"><input type="checkbox" data-setting="asteroids" checked> Stationary and moving asteroids</label>
+                <details class="advanced"><summary>Inertia and actuators</summary>
+                  <label class="setting-row">Inertia (kg m²)<input data-setting="inertia" type="number" min="400" max="8000" step="100" value="1600"></label>
+                  <label class="setting-row">Turning torque (N m)<input data-setting="torque" type="number" min="100" max="1200" step="50" value="600"></label>
+                  <label class="setting-row">Thrust response (s)<input data-setting="lag" type="number" min="0" max="0.5" step="0.01" value="0.15"></label>
+                </details>
+              </fieldset>
+              <p class="control-note">A local space model with no gravity or air drag. Thrusters must brake the craft. Mass changes also scale inertia unless you then edit it separately.</p>
+            </details>
+          </aside>
+        </div>
+
+        <section class="control-explanation" aria-labelledby="why-control">
+          <div><p class="eyebrow">From spacecraft to robotics</p><h2 id="why-control">Knowing is not the same as correcting.</h2><p>Sensors measure motion. An estimator combines those measurements. The controller compares the estimate with the route and asks the thrusters to reduce the error. Mass and inertia decide how that command turns into movement.</p></div>
+          <div><h3>The same loop, different machines</h3><p>A robot joint uses an encoder and motor torque. A boat needs to correct for currents. A drone also needs gravity compensation and multi-axis attitude control. The feedback idea transfers; this simple space model does not reproduce all those forces.</p><h3>A good controller can follow a bad route</h3><p>PID tracks your waypoints. It does not see or avoid asteroids. Leave clearance, allow room to brake, and compare the actual trail with the intended route.</p></div>
+        </section>
+      </main>
+      <footer class="footer control-footer"><p>Measured motion. Visible consequences.</p><button class="motion-control" type="button" hidden><span class="motion-label">Pause motion</span></button></footer>
+    </div>
+  </body>
+</html>

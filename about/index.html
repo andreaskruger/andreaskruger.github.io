@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090b0d">
+    <meta name="description" content="A little about Andreas Axén Krüger, beyond the projects.">
+    <title>About me · Andreas Axén Krüger</title>
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <script>
+      try {
+        const arriving = sessionStorage.getItem('project-space-entry') === 'about';
+        sessionStorage.removeItem('project-space-entry');
+        if (arriving && sessionStorage.getItem('project-space-motion') !== 'paused' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('is-about-arriving');
+          setTimeout(() => document.documentElement.classList.remove('is-about-arriving'), 3000);
+        }
+      } catch { /* The page also works without storage. */ }
+    </script>
+    <script type="module" src="../assets/js/about.js"></script>
+  </head>
+  <body class="about-page" data-motion="paused">
+    <div class="page">
+      <header class="header personal-header">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="wordmark" href="../projects/" data-enter-space aria-label="Enter Project space">
+            <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="14" ry="8" stroke="currentColor" stroke-width="1.3" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="2.3" fill="currentColor"/></svg>
+            <span>Project space</span>
+          </a>
+          <a class="nav-link" href="../" data-back-space>Back to space</a>
+        </nav>
+        <p class="site-name">Andreas Axén Krüger</p>
+      </header>
+
+      <main class="about-main">
+        <div class="introduction about-copy">
+          <p class="eyebrow">A wider view of who i am and what i do</p>
+          <h1><span>A little</span><span class="last-line">about me<span class="full-stop">.</span></span></h1>
+          <!-- Replace these two placeholder sentences with your introduction. -->
+          <p class="description">A few words about the person behind the projects.</p>
+          <p class="description">Working out of Gothenburg sweden with a engineering and masters degree from Chalmers University of Technology. Passion for learning, building and make things with an emphesis on control theory, modeling and simulation, signal processing and CAD.</p>
+        </div>
+
+        <div class="deep-space" role="group" aria-label="A galaxy of small solar systems. Hover or focus a system to read an engineering thought.">
+          <div class="cluster-camera">
+            <img class="galaxy-disc" src="../assets/images/sparse-galaxy.svg" alt="" width="1000" height="800" decoding="async">
+            <div class="solar-system" data-radius=".35" data-phase="3.8" style="--x: 25.9%; --y: 45.1%; --size: 88px; --tilt: -18deg">
+              <button class="system-trigger" type="button" aria-label="Engineering thought from system one" aria-expanded="false" aria-controls="thought-one"><img src="../assets/images/noir-ring.svg" alt="" width="640" height="640"></button>
+              <div class="system-quote" id="thought-one" role="tooltip" hidden><p></p></div>
+            </div>
+            <div class="solar-system" data-radius=".27" data-phase="5.1" style="--x: 56.9%; --y: 34.8%; --size: 72px; --tilt: 35deg">
+              <button class="system-trigger" type="button" aria-label="Engineering thought from system two" aria-expanded="false" aria-controls="thought-two"><img src="../assets/images/noir-ring.svg" alt="" width="640" height="640"></button>
+              <div class="system-quote" id="thought-two" role="tooltip" hidden><p></p></div>
+            </div>
+            <div class="solar-system" data-radius=".38" data-phase=".05" style="--x: 86.1%; --y: 43.9%; --size: 92px; --tilt: -40deg">
+              <button class="system-trigger" type="button" aria-label="Engineering thought from system three" aria-expanded="false" aria-controls="thought-three"><img src="../assets/images/noir-ring.svg" alt="" width="640" height="640"></button>
+              <div class="system-quote" id="thought-three" role="tooltip" hidden><p></p></div>
+            </div>
+            <div class="solar-system" data-radius=".26" data-phase="1.25" style="--x: 61.9%; --y: 60.5%; --size: 84px">
+              <button class="system-trigger presence" type="button" aria-label="Engineering thought from the home system" aria-expanded="false" aria-controls="thought-home"><img src="../assets/images/home-world.svg" alt="" width="640" height="640"></button>
+              <div class="system-quote" id="thought-home" role="tooltip" hidden><p></p></div>
+            </div>
+            <div class="solar-system" data-radius=".38" data-phase="2.3" style="--x: 30.7%; --y: 68.5%; --size: 80px; --tilt: 25deg">
+              <button class="system-trigger" type="button" aria-label="Engineering thought from system five" aria-expanded="false" aria-controls="thought-five"><img src="../assets/images/noir-ring.svg" alt="" width="640" height="640"></button>
+              <div class="system-quote" id="thought-five" role="tooltip" hidden><p></p></div>
+            </div>
+            <div class="solar-system" data-radius=".13" data-phase="3.1" style="--x: 37.8%; --y: 52.6%; --size: 66px; --tilt: -10deg">
+              <button class="system-trigger" type="button" aria-label="Engineering thought from system six" aria-expanded="false" aria-controls="thought-six"><img src="../assets/images/noir-ring.svg" alt="" width="640" height="640"></button>
+              <div class="system-quote" id="thought-six" role="tooltip" hidden><p></p></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer landing-footer">
+        <button class="motion-control" type="button" hidden>
+          <svg class="pause-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h2v10H4zm6 0h2v10h-2z"/></svg>
+          <svg class="play-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="m5 3 8 5-8 5z"/></svg>
+          <span class="motion-label">Resume motion</span>
+        </button>
+      </footer>
+    </div>
+  </body>
+</html>

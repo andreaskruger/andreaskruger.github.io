@@ -1,0 +1,15 @@
+{
+  "name": "project-space",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "sync": "node scripts/sync-projects.mjs",
+    "build": "node scripts/build.mjs",
+    "build:offline": "node scripts/build.mjs --offline",
+    "preview": "node scripts/serve.mjs",
+    "check:project": "node scripts/check-project.mjs",
+    "check:control-browser": "node scripts/check-control-browser.mjs",
+    "test": "node --test"
+  }
+}

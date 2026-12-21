@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090b0d">
+    <meta name="description" content="Project stories, images and demonstrations.">
+    <title>Project · Project space</title>
+    <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/site.css">
+    <script type="module" src="../../assets/js/project.js"></script>
+  </head>
+  <body class="article-page">
+    <a class="skip-link" href="#article-content">Skip to project content</a>
+    <div class="page">
+      <header class="header personal-header">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a id="back-to-map" class="wordmark" href="../">
+            <svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="14" ry="8" stroke="currentColor" stroke-width="1.3" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="2.3" fill="currentColor"/></svg>
+            <span>Back to project map</span>
+          </a>
+        </nav>
+        <p class="site-name">Andreas Axén Krüger</p>
+      </header>
+      <main class="article-main">
+        <div id="article-state" class="article-state" role="status">
+          <h1 id="article-state-title">Finding the project.</h1>
+          <p id="article-state-description">Loading its story.</p>
+          <noscript><p>Enable JavaScript to read project content.</p></noscript>
+        </div>
+        <article id="project-article" hidden>
+          <div class="article-heading">
+            <p id="article-status" class="eyebrow"></p>
+            <h1 id="article-title"></h1>
+            <p id="article-description" class="article-description"></p>
+            <ul id="article-tags" class="tag-list" aria-label="Project tags"></ul>
+            <p id="article-updated" class="header-note" hidden></p>
+          </div>
+          <div class="article-layout">
+            <nav id="article-navigation" class="article-navigation" aria-label="Project sections" hidden>
+              <p>On this page</p>
+              <ul id="article-sections"></ul>
+            </nav>
+            <div class="article-body">
+              <div id="article-content" class="article-content" tabindex="-1"></div>
+              <p id="article-empty" class="article-empty" hidden>More project details are available in the repository.</p>
+            </div>
+          </div>
+        </article>
+      </main>
+      <footer class="footer space-footer"><p class="header-note">Connected by curiosity.</p></footer>
+    </div>
+  </body>
+</html>

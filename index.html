@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090b0d">
+    <meta name="description" content="A space for building, making, exploring ideas and overcoming smoking components">
+    <title>Welcome · Project space</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script>
+      // Prepare the matching return zoom before the resting planet can paint.
+      try {
+        const passage = sessionStorage.getItem('project-space-entry');
+        const arrival = passage === 'return' ? 'is-returning' : passage === 'from-about' ? 'is-approaching' : null;
+        sessionStorage.removeItem('project-space-entry');
+        if (arrival && sessionStorage.getItem('project-space-motion') !== 'paused' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add(arrival);
+          // A failed module download must never leave the welcome page hidden.
+          setTimeout(() => document.documentElement.classList.remove(arrival), 3000);
+        }
+      } catch { /* Storage is optional. */ }
+    </script>
+  </head>
+  <body data-motion="paused">
+    <div class="page">
+      <header class="header personal-header">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="wordmark" href="projects/" data-enter-space aria-label="Enter Project space">
+            <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
+              <ellipse cx="16" cy="16" rx="14" ry="8" stroke="currentColor" stroke-width="1.3" transform="rotate(-35 16 16)"/>
+              <circle cx="16" cy="16" r="2.3" fill="currentColor"/>
+            </svg>
+            <span>Project space</span>
+          </a>
+          <a class="nav-link" href="about/" data-enter-about>About me</a>
+          <a class="nav-link" href="learn-control/" data-enter-control>Learn about control</a>
+        </nav>
+        <p class="site-name">Andreas Axén Krüger</p>
+      </header>
+
+      <main class="welcome">
+        <div class="introduction">
+          <p class="eyebrow">Welcome to my corner of space.</p>
+          <h1><span>Exploring my</span><span class="last-line">curiosity<span class="full-stop">.</span></span></h1>
+          <p class="description">A space for the things I explore, build and learn.</p>
+        </div>
+
+        <div class="presence" aria-hidden="true">
+          <svg viewBox="0 0 640 640" fill="none">
+            <defs>
+              <linearGradient id="rim" x1="125" y1="145" x2="480" y2="505" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#d4ff9d"/>
+                <stop offset=".28" stop-color="#9cebbd"/>
+                <stop offset=".48" stop-color="#577d73"/>
+                <stop offset=".67" stop-color="#22292e"/>
+                <stop offset=".86" stop-color="#8676d9"/>
+                <stop offset="1" stop-color="#cabaff"/>
+              </linearGradient>
+              <linearGradient id="orbit" x1="121" y1="320" x2="519" y2="320" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#d6ffa6"/>
+                <stop offset=".3" stop-color="#a2f6d2"/>
+                <stop offset=".57" stop-color="#8fb9b1" stop-opacity=".15"/>
+                <stop offset="1" stop-color="#ae9bf5"/>
+              </linearGradient>
+              <radialGradient id="body" cx="0" cy="0" r="1" gradientTransform="translate(247 223) rotate(54) scale(353)">
+                <stop stop-color="#1d2525"/>
+                <stop offset=".4" stop-color="#101618"/>
+                <stop offset=".77" stop-color="#080a0c"/>
+                <stop offset="1" stop-color="#17141f"/>
+              </radialGradient>
+              <radialGradient id="aura">
+                <stop stop-color="#9ee4b4" stop-opacity=".1"/>
+                <stop offset=".6" stop-color="#9ee4b4" stop-opacity=".035"/>
+                <stop offset="1" stop-color="#9ee4b4" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="moon-surface" cx="30%" cy="25%"><stop stop-color="#e4f6ce"/><stop offset=".4" stop-color="#8d9f9e"/><stop offset="1" stop-color="#22212f"/></radialGradient>
+              <radialGradient id="iris">
+                <stop stop-color="#e1ffb6"/>
+                <stop offset=".25" stop-color="#b9ffba" stop-opacity=".75"/>
+                <stop offset="1" stop-color="#a3eec6" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="9"/>
+              </filter>
+              <filter id="fine-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.5"/>
+              </filter>
+            </defs>
+
+            <circle cx="320" cy="320" r="303" fill="url(#aura)"/>
+            <circle cx="320" cy="320" r="252" stroke="#b0c1bb" stroke-opacity=".055"/>
+            <path d="M320 58v10M320 572v10M58 320h10M572 320h10" stroke="#aab7b1" stroke-opacity=".3"/>
+
+            <g class="breath">
+              <circle cx="320" cy="320" r="187" stroke="url(#rim)" stroke-width="13" filter="url(#soft-glow)" opacity=".55"/>
+              <circle cx="320" cy="320" r="187" fill="url(#body)"/>
+              <circle cx="320" cy="320" r="187" stroke="url(#rim)" stroke-width="1.6"/>
+              <circle cx="320" cy="320" r="180" stroke="url(#rim)" stroke-width=".5" opacity=".3"/>
+              <path d="M163 220C201 160 255 139 315 141" stroke="#cfffaa" stroke-width="2" stroke-linecap="round" filter="url(#fine-glow)" opacity=".7"/>
+
+              <g class="responsive-core">
+                <g transform="rotate(-32 320 320)">
+                  <ellipse cx="320" cy="320" rx="198" ry="63" stroke="url(#orbit)" stroke-width="6" filter="url(#soft-glow)" opacity=".7"/>
+                  <ellipse cx="320" cy="320" rx="198" ry="63" stroke="url(#orbit)" stroke-width="1.1"/>
+                  <ellipse cx="320" cy="320" rx="175" ry="54" stroke="url(#orbit)" stroke-width=".5" opacity=".45"/>
+                  <ellipse cx="320" cy="320" rx="151" ry="45" stroke="url(#orbit)" stroke-width=".5" opacity=".2"/>
+                  <g class="moon" data-phase="0.7" transform="translate(471.44 360.58)">
+                    <circle r="10" fill="#c3f98a" opacity=".12" filter="url(#fine-glow)"/>
+                    <circle r="4.5" fill="url(#moon-surface)" stroke="#d5f8bc" stroke-opacity=".55" stroke-width=".6"/>
+                  </g>
+                  <g class="moon" data-phase="3.8" transform="translate(163.39 281.45)">
+                    <circle r="12" fill="#bba9fa" opacity=".13" filter="url(#fine-glow)"/>
+                    <circle r="6" fill="url(#moon-surface)" stroke="#c2b1ef" stroke-opacity=".65" stroke-width=".6"/>
+                  </g>
+                </g>
+                <g class="iris">
+                  <circle cx="320" cy="320" r="39" fill="url(#iris)" opacity=".35"/>
+                  <ellipse cx="320" cy="320" rx="10" ry="3" fill="#d3ffb2" filter="url(#fine-glow)"/>
+                  <ellipse cx="320" cy="320" rx="6" ry="1.4" fill="#e6ffd0"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </main>
+
+      <footer class="footer landing-footer">
+        <button class="motion-control" type="button" hidden>
+          <svg class="pause-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h2v10H4zm6 0h2v10h-2z"/></svg>
+          <svg class="play-icon" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="m5 3 8 5-8 5z"/></svg>
+          <span class="motion-label">Resume motion</span>
+        </button>
+      </footer>
+    </div>
+
+    <script type="module" src="assets/js/welcome.js"></script>
+  </body>
+</html>

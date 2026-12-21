@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T13:03:57.730Z",
+  "ignoredTags": [
+    "project"
+  ],
+  "projects": [
+    {
+      "id": "balance-triangle",
+      "title": "Balance Triangle",
+      "status": "active",
+      "tags": [
+        "project",
+        "control",
+        "simulation"
+      ],
+      "git": "https://github.com/andreaskruger/Balance-Triangle",
+      "description": "Triang26: a 150 mm equilateral triangle that balances on one vertex. A reaction wheel at its centre provides the stabilising torque, and an IMU measures tilt. So far the project is a Python simulation: nonlinear and linearised equations of motion, an LQR controller, a DC-motor model and RK4 time-stepping.",
+      "updated": "2026-10-08",
+      "source": null,
+      "sourceStatus": "snapshot"
+    },
+    {
+      "id": "ball-table",
+      "title": "BallTable",
+      "status": "active",
+      "tags": [
+        "project",
+        "raspberry-pi",
+        "computer-vision",
+        "control"
+      ],
+      "git": "https://github.com/andreaskruger/Ball-Table",
+      "description": "A ball-balancing table. A Raspberry Pi 4 with a Pi Camera tracks the ball (Hough-circle detection), smooths and predicts its motion with Kalman/IMM filters, and talks over USB-serial to a microcontroller that runs the control loop. The camera, detection and filtering side is in place; the MCU firmware has not been started yet.",
+      "updated": "2026-10-08",
+      "source": null,
+      "sourceStatus": "snapshot"
+    }
+  ]
+}

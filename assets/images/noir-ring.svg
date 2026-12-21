@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <linearGradient id="edge" x1="160" y1="130" x2="480" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d4ffa4"/><stop offset=".3" stop-color="#8ed8b2"/><stop offset=".55" stop-color="#293338"/><stop offset=".8" stop-color="#9382d2"/><stop offset="1" stop-color="#d2c2ff"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="70" y1="320" x2="570" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#deffbd"/><stop offset=".35" stop-color="#84b99e"/><stop offset=".58" stop-color="#5a6674" stop-opacity=".2"/><stop offset="1" stop-color="#c6b4ff"/>
+    </linearGradient>
+    <radialGradient id="surface" cx="30%" cy="25%" r="85%"><stop stop-color="#202c29"/><stop offset=".5" stop-color="#0a0f12"/><stop offset="1" stop-color="#15121d"/></radialGradient>
+    <radialGradient id="halo"><stop stop-color="#a9b5b4" stop-opacity=".08"/><stop offset="1" stop-color="#a9b5b4" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <circle cx="320" cy="320" r="290" fill="url(#halo)"/>
+  <circle cx="320" cy="320" r="233" stroke="#bdc8c0" stroke-opacity=".08" stroke-width=".7"/>
+  <g transform="rotate(-29 320 320)">
+    <ellipse cx="320" cy="320" rx="250" ry="82" stroke="url(#ring)" stroke-width="5" opacity=".36" filter="url(#glow)"/>
+    <ellipse cx="320" cy="320" rx="250" ry="82" stroke="url(#ring)" stroke-width="1.2"/>
+    <ellipse cx="320" cy="320" rx="228" ry="75" stroke="url(#ring)" stroke-width=".6" opacity=".35"/>
+    <circle cx="320" cy="320" r="124" stroke="url(#edge)" stroke-width="10" opacity=".5" filter="url(#glow)"/>
+    <circle cx="320" cy="320" r="124" fill="url(#surface)" stroke="url(#edge)" stroke-width="1.8"/>
+    <circle cx="320" cy="320" r="116" stroke="url(#edge)" stroke-width=".6" opacity=".22"/>
+    <path d="M70 320a250 82 0 0 0 500 0" stroke="url(#ring)" stroke-width="1.4"/>
+    <path d="M92 320a228 75 0 0 0 456 0" stroke="url(#ring)" stroke-width=".7" opacity=".6"/>
+    <ellipse cx="320" cy="320" rx="199" ry="65" stroke="url(#ring)" stroke-width=".5" opacity=".24"/>
+    <circle cx="102" cy="360" r="3" fill="#d8e6c6"/>
+    <circle cx="524" cy="272" r="5" fill="#afa6c5"/>
+    <circle cx="524" cy="272" r="9" fill="#c7b9f4" opacity=".18" filter="url(#glow)"/>
+  </g>
+  <path d="M320 58v8M320 574v8" stroke="#b3c2b9" stroke-opacity=".25"/>
+</svg>

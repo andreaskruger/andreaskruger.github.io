@@ -1,0 +1,139 @@
+.control-page .page { padding-inline: clamp(18px, 3.8vw, 64px); }
+.control-page .site-nav { flex-wrap: wrap; gap: 12px 26px; }
+.control-main { padding: 46px 0 48px; }
+.control-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 30px; }
+.control-heading .eyebrow { margin-bottom: 14px; }
+.control-heading h1 { font-size: clamp(2.5rem, 4.3vw, 4.8rem); line-height: 1.06; letter-spacing: -.055em; margin: 0; }
+.control-heading > p { font-size: .9375rem; color: var(--muted); line-height: 1.7; margin: 0 0 4px; }
+.control-page h2 { margin: 0; font-size: 1.1rem; letter-spacing: -.02em; }
+.control-page h3 { font-size: 1rem; font-weight: 500; }
+.control-page button, .control-page input, .control-page select { font: inherit; }
+.control-page button { cursor: pointer; }
+.control-page button:disabled, .control-page fieldset:disabled { opacity: .42; cursor: default; }
+.control-page input[type="checkbox"] { accent-color: var(--accent); width: 17px; height: 17px; flex: 0 0 17px; margin: 1px 0; }
+.control-page input[type="range"] { accent-color: var(--accent); width: 100%; padding: 0; min-height: 26px; cursor: pointer; }
+.control-page input[type="number"], .control-page select { border: 1px solid #ffffff20; border-radius: 5px; background-color: #11191c; color: #d7e3dd; min-height: 40px; padding: 8px; min-width: 0; }
+.control-page select { padding-right: 30px; }
+.control-page input:focus-visible, .control-page summary:focus-visible, .control-page canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.control-page fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lesson-bar { display: grid; grid-template-columns: minmax(210px, 270px) 1fr auto; gap: 24px; align-items: center; padding: 20px 22px; background: #c3f98a05; border: 1px solid #c3f98a1c; border-radius: 8px; margin-bottom: 24px; }
+.lesson-bar label { display: block; color: #9dac9e; font-size: .75rem; margin-bottom: 7px; }
+.lesson-bar p { font-size: .875rem; line-height: 1.65; color: #a4b4ac; margin: 0; }
+.control-button { min-height: 42px; border: 1px solid #ffffff24; background: #ffffff04; color: #d8e2dc; padding: 10px 15px; border-radius: 5px; font-size: .875rem !important; white-space: nowrap; }
+.control-button:hover:not(:disabled) { background: #c3f98a0c; border-color: #c3f98a70; }
+.control-button.primary { background: #c3f98a; border-color: #c3f98a; color: #17241a; font-weight: 600; min-width: 100px; }
+.control-button.primary:hover:not(:disabled) { background: #d5fbb0; color: #17241a; }
+.control-button[aria-pressed="true"] { color: #c3f98a; border-color: #c3f98a; background: #c3f98a12; }
+.control-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.flight-column { min-width: 0; }
+.flight-stage { position: relative; border: 1px solid #85a39b35; border-radius: 10px; overflow: hidden; background: #0c1519; }
+.stage-heading { position: absolute; inset: 18px 20px auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; pointer-events: none; z-index: 1; }
+.stage-title { color: #a8c0bb; font-size: .8rem; letter-spacing: .025em; }
+.state-pill { font-family: var(--mono); font-size: .7rem; border: 1px solid #c3f98a38; border-radius: 20px; padding: 6px 10px; color: #c3f98a; background: #101c20d9; }
+#flight { display: block; width: 100%; height: clamp(370px, 34vw, 480px); touch-action: none; }
+#flight.is-editing { cursor: crosshair; }
+#flight.over-waypoint { cursor: grab; }
+#flight.is-dragging { cursor: grabbing; }
+.path-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; margin-bottom: 12px; border: 1px solid #c3f98a38; border-radius: 6px; background: #c3f98a08; }
+.path-toolbar > span { flex: 1 1 100%; min-height: 3em; color: #b6c8b7; font-size: .78rem; line-height: 1.5; }
+.stage-legend { position: absolute; bottom: 45px; left: 20px; display: flex; flex-wrap: wrap; gap: 9px 16px; pointer-events: none; color: #a5b7b3; font-size: .66rem; }
+.stage-legend span::before { content: ''; display: inline-block; vertical-align: middle; width: 14px; border-top: 2px solid #c3f98a; margin-right: 6px; }
+.stage-legend .legend-estimate::before { border-color: #baa4f0; border-top-style: dashed; }
+.stage-legend .legend-previous::before { border-color: #8e9ba0; border-top-style: dotted; }
+.flight-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 12px; }
+.control-note { font-size: .77rem; color: #92a19b; line-height: 1.65; margin: 12px 0; }
+.control-message { color: #c8d6c9; font-size: .84rem; line-height: 1.6; min-height: 1.6em; margin: 10px 0 18px; }
+.control-message.is-error { color: #efb794; }
+.feedback-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; color: #c3d1c7; padding: 16px 18px; border: 1px solid #ffffff13; border-radius: 7px; font-size: .75rem; background: #ffffff02; }
+.feedback-strip b { font-weight: 400; color: #5b7767; }
+.feedback-return { width: 100%; border-top: 1px dashed #ffffff22; color: #81958c; margin-top: 4px; padding-top: 10px; }
+.feedback-return.connected { border-color: #b6a2e64d; color: #bda9ec; }
+.telemetry { margin-top: 24px; padding: 20px; border: 1px solid #ffffff14; border-radius: 8px; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.section-heading > span { font-size: .7rem; color: #8a9e97; }
+.flight-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; margin: 22px 0; }
+.flight-metrics dt { font-size: .66rem; line-height: 1.5; color: #8a9b94; }
+.flight-metrics dd { margin: 6px 0 0; font-family: var(--mono); font-size: 1.05rem; color: #dde6df; }
+#plots { width: 100%; height: 212px; display: block; }
+.view-options { border-top: 1px solid #ffffff13; margin-top: 16px; padding-top: 12px; font-size: .8rem; }
+.view-options > div { display: flex; gap: 12px 16px; flex-wrap: wrap; padding-top: 14px; }
+.view-options label { display: flex; align-items: center; gap: 7px; color: #a4b5ac; }
+.control-panel { display: grid; gap: 12px; max-height: 760px; overflow-y: auto; padding: 3px 6px 6px 3px; scrollbar-width: thin; scrollbar-color: #53665b #101715; }
+.config-card { padding: 17px 18px; border: 1px solid #ffffff18; border-radius: 8px; background: linear-gradient(130deg, #16201c5c, #11191c2e); }
+.config-card > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .92rem; color: #d8e1da; list-style: none; min-height: 24px; }
+.config-card > summary::before { content: '+'; color: #a7ba9c; font-family: var(--mono); }
+.config-card[open] > summary::before { content: '−'; }
+.config-card > summary > span:first-child { margin-right: auto; }
+.config-card > summary::-webkit-details-marker { display: none; }
+.config-card[open] > summary { margin-bottom: 17px; }
+.card-count { font-size: .65rem; color: #94a68d; white-space: nowrap; }
+.equipment { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; cursor: pointer; }
+.equipment strong { display: block; color: #c9d8cd; font-size: .86rem; font-weight: 500; }
+.equipment small { display: block; color: #92a499; font-size: .74rem; line-height: 1.6; padding-top: 3px; }
+.sensor-readout { padding: 10px 12px; font-size: .7rem; line-height: 1.65; color: #a99bc7; background: #b7a0e409; border-left: 2px solid #b7a0e444; font-family: var(--mono); white-space: pre-line; }
+.advanced { border-top: 1px solid #ffffff12; padding-top: 10px; margin-top: 14px; }
+.advanced summary { color: #8d9f94; font-size: .75rem; cursor: pointer; min-height: 26px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; color: #b2c2b8; font-size: .77rem; }
+.setting-row input { width: 87px; }
+.check-row { display: flex; align-items: center; gap: 8px; font-size: .77rem; line-height: 1.6; margin: 14px 0 6px; color: #afbeb4; }
+.preset-label { display: block; font-size: .72rem; color: #94a99b; margin: 14px 0 7px; }
+.config-card select { font-size: .8rem; }
+.gain { display: block; margin-top: 15px; }
+.gain > span { display: flex; align-items: center; gap: 8px; color: #a9bbb0; font-size: .75rem; }
+.gain strong { display: inline-grid; place-content: center; width: 22px; height: 22px; font-family: var(--mono); border: 1px solid #c3f98a36; border-radius: 4px; color: #c3f98a; }
+.gain output { font-family: var(--mono); margin-left: auto; color: #cbd9ce; }
+.waypoint-list { list-style: none; padding: 0; margin: 0; }
+.waypoint-list li { display: grid; grid-template-columns: 19px 1fr 1fr 26px 26px 26px; gap: 5px; align-items: center; margin-bottom: 8px; font-size: .75rem; }
+.waypoint-list li.is-selected { outline: 1px solid #c3f98a70; outline-offset: 3px; border-radius: 3px; }
+.waypoint-list input { width: 100%; font-size: .75rem !important; padding: 5px !important; }
+.waypoint-list button, .path-actions button, .coordinate-entry button, .flight-notice button { color: #bacabc; background: #ffffff06; border: 1px solid #ffffff20; border-radius: 4px; min-height: 36px; font-size: .75rem; padding: 4px; }
+.coordinate-entry { display: grid; grid-template-columns: 1fr 1fr 46px; gap: 8px; align-items: end; margin: 14px 0; }
+.coordinate-entry label { font-size: .68rem; color: #8f9f93; }
+.coordinate-entry input { display: block; width: 100%; margin-top: 4px; }
+.coordinate-entry button { min-height: 40px; }
+.path-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.path-actions button { padding: 7px 10px; }
+.flight-notice { position: absolute; top: 62px; right: 18px; left: 18px; margin-left: auto; max-width: 360px; border: 1px solid #e9b08b65; background: #17201ff2; border-radius: 8px; padding: 16px; box-shadow: 0 8px 36px #0006; }
+.flight-notice p { color: #e8d5be; font-size: .85rem; line-height: 1.7; margin: 0 0 12px; }
+.flight-notice > div { display: flex; gap: 10px; }
+.flight-notice button { padding: 6px 12px; }
+.control-explanation { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 48px 0 12px; border-top: 1px solid var(--line); margin-top: 40px; }
+.control-explanation .eyebrow { font-size: .7rem; margin-bottom: 16px; }
+.control-explanation h2 { font-size: 1.7rem; line-height: 1.3; max-width: 400px; }
+.control-explanation p { color: #94a39b; font-size: .88rem; line-height: 1.85; }
+.control-explanation h3 { color: #c2d0c4; margin-top: 0; }
+.control-footer p { font-size: .75rem; color: #7d9185; }
+@media (min-width: 1700px) { .control-page .page { padding-inline: max(64px, calc((100vw - 1600px) / 2)); } }
+@media (max-width: 1100px) {
+  .control-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; }
+  .lesson-bar { grid-template-columns: 230px 1fr; gap: 16px; }
+  .lesson-bar .control-button { grid-column: 1; justify-self: start; }
+  .lesson-bar p { grid-column: 2; grid-row: 1 / span 2; }
+  .control-heading > p { display: none; }
+  .stage-title { font-size: .7rem; }
+}
+@media (max-width: 850px) {
+  .control-layout { grid-template-columns: 1fr; }
+  .control-panel { grid-template-columns: 1fr 1fr; align-items: start; max-height: none; overflow: visible; padding: 0; }
+  #flight { height: 440px; }
+  .control-heading h1 { font-size: clamp(2.5rem, 7vw, 4rem); }
+  .control-explanation { gap: 26px; }
+}
+@media (max-width: 540px) {
+  .control-main { padding-top: 28px; }
+  .control-panel { grid-template-columns: 1fr; }
+  .lesson-bar { grid-template-columns: 1fr; padding: 16px; }
+  .lesson-bar p { grid-column: 1; grid-row: auto; }
+  .control-page .site-nav { gap: 2px 18px; }
+  #flight { height: 350px; }
+  .stage-heading { inset: 14px 12px auto; }
+  .stage-title { max-width: 105px; line-height: 1.5; }
+  .stage-legend { left: 12px; font-size: .6rem; gap: 6px 9px; }
+  .flight-metrics { grid-template-columns: 1fr 1fr; }
+  .telemetry { padding: 16px; }
+  .control-explanation { grid-template-columns: 1fr; gap: 18px; }
+  .control-button { padding-inline: 12px; }
+  .waypoint-list li { grid-template-columns: 19px 1fr 1fr 34px 34px 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .control-page *, .control-page *::before { scroll-behavior: auto !important; } }
