@@ -1,6 +1,6 @@
 # Project space
 
-andreaskruger.github.io
+[My page](andreaskruger.github.io)
 
 A personal portfolio with a connected project map and an interactive spacecraft control lab.
 
