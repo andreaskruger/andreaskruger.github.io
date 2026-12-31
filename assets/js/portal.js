@@ -4,17 +4,6 @@ let transitioning = false;
 let overlay;
 let animation;
 
-// The spacecraft entry shares the existing navigation guard.
-export function beginPortalTransition() {
-  if (transitioning) return false;
-  transitioning = true;
-  return true;
-}
-export function releasePortalTransition() {
-  transitioning = false;
-  setMotionSuspended(false);
-}
-
 function resetPortal() {
   animation?.cancel();
   overlay?.remove();
@@ -126,11 +115,13 @@ async function zoomPlanet(planet, canvas, reverse = false, outward = false) {
 
 export function setupPlanetPortal({ distant = false } = {}) {
   const planet = document.querySelector('.presence svg, .presence img');
-  const links = [...document.querySelectorAll('[data-enter-space], [data-enter-about]')];
+  const links = [...document.querySelectorAll('[data-enter-space], [data-enter-about], [data-enter-control]')];
   const prefix = distant ? '../' : '';
   preloadDestination(document.querySelector('[data-enter-space]'), [`${prefix}assets/js/space.js`, `${prefix}assets/js/graph.js`], `${prefix}data/projects.json`);
   const about = document.querySelector('[data-enter-about]');
   if (about) preloadAbout(about, prefix);
+  const control = document.querySelector('[data-enter-control]');
+  if (control) preloadDestination(control, [`${prefix}assets/js/control.js`]);
   // Warm image decoding when the user approaches a link, keeping snapshots brief
   // enough that the orbit and pointer response still match the visible planet.
   let prepared;

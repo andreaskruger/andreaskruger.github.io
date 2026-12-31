@@ -1,58 +1,60 @@
 {
-  "ignoredTags": ["project"],
+  "ignoredTags": [
+    "project"
+  ],
   "projects": [
     {
       "id": "balance-triangle",
       "repo": "andreaskruger/Balance-Triangle",
-      "markdown": "BalanceTriangle.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": true
     },
     {
       "id": "ball-table",
       "repo": "andreaskruger/Ball-Table",
-      "markdown": "BallTable.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": true
     },
     {
       "id": "vizual-ai-tool",
       "repo": "andreaskruger/Vizualisation-tool-AI",
-      "markdown": "VisualAI.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": false
     },
     {
       "id": "traffic-pi",
       "repo": "andreaskruger/traffic-PI",
-      "markdown": "TrafficPi.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": false
     },
     {
       "id": "balance-cube",
       "repo": "andreaskruger/Balance-Cube",
-      "markdown": "balanceCube.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": false
     },
     {
       "id": "research-agent",
       "repo": "andreaskruger/Research-agent",
-      "markdown": "ResearchAgent.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": false
     },
     {
       "id": "string-art",
       "repo": "andreaskruger/String-Art",
-      "markdown": "Create_line_image.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": false
     },
     {
       "id": "desktop-arm",
       "repo": "andreaskruger/DesktopArm",
-      "markdown": "ArmController.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": false
     },
     {
       "id": "bot-simulator",
       "repo": "andreaskruger/bot_simulator",
-      "markdown": "BotSimulator.md",
+      "markdown": "page_resources/README.md",
       "allowSnapshotFallback": false
     }
   ]

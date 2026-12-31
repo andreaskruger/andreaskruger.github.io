@@ -1,6 +1,5 @@
 import { animateWhileActive, motionAllowed } from './motion.js';
 import { setupPlanetPortal } from './portal.js';
-import { setupControlEntry } from './control-entry.js';
 
 const core = document.querySelector('.responsive-core');
 const art = document.querySelector('.presence');
@@ -37,4 +36,3 @@ document.documentElement.addEventListener('pointerleave', resetGaze);
 window.addEventListener('blur', resetGaze);
 
 setupPlanetPortal();
-setupControlEntry();

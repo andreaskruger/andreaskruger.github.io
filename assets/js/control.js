@@ -330,7 +330,7 @@ function setup() {
   syncInputs(); renderWaypoints(); syncControls(); updateReadouts(); draw();
   message(getMotionPreferences().reducedMotion ? 'Reduced motion is enabled. Use Step 0.1 s, or choose Run simulation for continuous flight.' : 'An example route is ready. Add sensors and a controller, or start with a bare spacecraft.');
   try {
-    const arrival = sessionStorage.getItem('project-space-control-entry'); sessionStorage.removeItem('project-space-control-entry');
+    const arrival = sessionStorage.getItem('project-space-entry'); sessionStorage.removeItem('project-space-entry');
     if (arrival && !getMotionPreferences().reducedMotion && !getMotionPreferences().paused) $('#flight-stage').animate([{ opacity: .5, transform: 'scale(.98)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
   } catch { /* A direct visit remains fully usable. */ }
 }

@@ -82,8 +82,8 @@ test('parses headings, inline text, links, lists, quotes, code, tables, and divi
 });
 
 test('the published template parses and contains a summary, image, video, and table', async () => {
-  const source = await readFile(new URL('../docs/project-template.md', import.meta.url), 'utf8');
-  const content = parseProjectContent(source, { ...context, markdown: 'Project.md' });
+  const source = await readFile(new URL('../docs/project-template/README.md', import.meta.url), 'utf8');
+  const content = parseProjectContent(source, { ...context, markdown: 'page_resources/README.md' });
   assert.ok(parseProjectMarkdown(source, 'https://github.com/example/machine').description);
   for (const type of ['heading', 'image', 'video', 'table', 'list', 'code']) assert.ok(content.blocks.some(block => block.type === type));
   assert.equal(JSON.stringify(content).includes('Working notes'), false);

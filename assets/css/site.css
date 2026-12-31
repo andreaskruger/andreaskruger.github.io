@@ -269,9 +269,6 @@ h1 span { display: block; }
 
 /* Shared navigation and the passage from the welcome planet to the constellation. */
 .portal-overlay { position: fixed; z-index: 20; pointer-events: none; transform-origin: center; will-change: transform, opacity; }
-.control-entry-craft { position: fixed; width: 120px; height: 84px; z-index: 20; pointer-events: none; opacity: 0; transform-origin: center; will-change: transform, opacity; filter: drop-shadow(-8px 0 12px #c3f98a55); }
-.control-entry-skip { position: fixed; bottom: 30px; right: 30px; z-index: 30; border: 1px solid #c3f98a60; background: #10191bed; color: #d7edc8; padding: 12px 18px; border-radius: 5px; cursor: pointer; }
-.control-departing .welcome { opacity: .15; transform: scale(1.08); transition: opacity 800ms ease, transform 900ms ease; }
 .is-entering, .is-leaving, .is-returning body, .is-approaching body, .is-about-arriving body { overflow: hidden; }
 .introduction, .footer { transition: opacity 180ms ease; }
 .is-entering .introduction, .is-entering .footer,

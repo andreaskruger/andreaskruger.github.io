@@ -221,3 +221,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Keep README documentation and application assets in Git; other documents stay local.
+*.md
+*.MD
+*.markdown
+*.rst
+*.txt
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.tex
+*.ppt
+*.pptx
+*.odp
+!README.md
+# Dependency manifests and build inputs are source files.
+!requirements*.txt
+!constraints*.txt
+!CMakeLists.txt
+!LICENSE.txt
+!COPYING.txt
+
+# Local browser verification captures
+artifacts/

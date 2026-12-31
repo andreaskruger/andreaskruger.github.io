@@ -205,16 +205,15 @@ try {
   await load('/'); await until(`!!document.querySelector('[data-enter-control]')`);
   await click('[data-enter-control]'); await delay(150);
   assert.equal(await evaluate(`location.pathname`), '/');
-  assert.equal(await evaluate(`document.querySelectorAll('.control-entry-craft').length`), 1);
+  await until(`!!document.querySelector('.portal-overlay')`);
+  assert.equal(await evaluate(`document.querySelectorAll('.control-entry-craft, .control-entry-skip').length`), 0);
+  const zoom = await evaluate(`(() => { const animation = document.querySelector('.portal-overlay').getAnimations()[0]; return {duration:animation.effect.getTiming().duration, frames:animation.effect.getKeyframes().map(f=>f.transform)}; })()`);
+  assert.equal(zoom.duration, 1100);
   await click('[data-enter-control]');
-  assert.equal(await evaluate(`document.querySelectorAll('.control-entry-craft').length`), 1);
-  const approach = await evaluate(`(() => { const craft=document.querySelector('.control-entry-craft'); const animation=craft.getAnimations()[0]; animation.pause(); const samples=[900,2200,3500].map(time=>{animation.currentTime=time;const rect=craft.getBoundingClientRect();return {x:rect.x+rect.width/2,y:rect.y+rect.height/2,width:rect.width};});return samples; })()`);
-  assert.ok(Math.hypot(approach[2].x-approach[0].x,approach[2].y-approach[0].y)>80);
-  assert.ok(approach[2].width>approach[0].width*2);
-  await shot('spacecraft-emergence');
-  await evaluate(`document.querySelector('.control-entry-craft').getAnimations()[0].play()`);
+  assert.equal(await evaluate(`document.querySelectorAll('.portal-overlay').length`), 1);
+  await shot('control-planet-zoom');
   await until(`location.pathname === '/learn-control/'`); await ready();
-  report('spacecraft emergence, repeated-click guard, zoom, and arrival');
+  report('control uses the shared planet zoom, repeated-click guard, and arrival');
 
   await click('[data-leave-space]'); await until(`location.pathname === '/'`); await delay(1000);
   let navigation = await send('Page.getNavigationHistory');
@@ -227,19 +226,22 @@ try {
   await send('Page.navigateToHistoryEntry', { entryId: navigation.entries[navigation.currentIndex + 1].id });
   await until(`location.pathname === '/' && document.readyState === 'complete'`); await delay(1000);
   report('browser back and forward restore working navigation and simulation controls');
-  await click('[data-enter-control]'); await delay(100); await click('.control-entry-skip');
-  await until(`location.pathname === '/learn-control/'`); await ready(); report('return into space and Skip animation');
+  await click('[data-enter-control]');
+  await until(`location.pathname === '/learn-control/'`); await ready(); report('return into space and reopen the control page');
 
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await load('/'); await click('[data-enter-control]'); await until(`location.pathname === '/learn-control/'`); await ready();
   assert.equal(await evaluate(`document.querySelector('#start').textContent`), 'Run simulation');
   await click('#step'); assert.equal(await evaluate(`document.querySelector('#run-state').textContent`), 'Paused');
-  report('reduced motion skips the cinematic and supports deliberate stepping');
+  report('reduced motion skips the zoom and supports deliberate stepping');
 
   await send('Emulation.setEmulatedMedia', { features: [] });
   await load('/'); await click('[data-enter-control]'); await delay(100); await click('[data-enter-about]');
-  await until(`location.pathname === '/about/'`); report('another navigation choice cancels the entry cleanly');
-  await load('/'); await click('[data-enter-space]'); await until(`location.pathname === '/projects/'`);
+  await until(`location.pathname === '/learn-control/'`); report('shared navigation guard prevents conflicting transitions');
+  await load('/'); await click('[data-enter-space]'); await until(`!!document.querySelector('.portal-overlay')`);
+  const projectZoom = await evaluate(`(() => { const animation = document.querySelector('.portal-overlay').getAnimations()[0]; return {duration:animation.effect.getTiming().duration, frames:animation.effect.getKeyframes().map(f=>f.transform)}; })()`);
+  assert.deepEqual(projectZoom, zoom);
+  await until(`location.pathname === '/projects/'`);
   await until(`document.querySelectorAll('#project-list button').length > 0`); report('existing project navigation still works');
 
   const storageScript = await send('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('Storage unavailable', 'SecurityError'); } });` });

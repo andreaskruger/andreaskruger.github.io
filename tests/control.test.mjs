@@ -7,7 +7,6 @@ import { createController, command } from '../assets/js/control/controller.js';
 import { createEstimate, updateEstimate } from '../assets/js/control/estimator.js';
 import { createSensors, sampleSensors } from '../assets/js/control/sensors.js';
 import { sweptCollision, projection, toScreen, toWorld } from '../assets/js/control/math.js';
-import { approachPose, approachFrames } from '../assets/js/control/entry-flight.js';
 
 const zeroForce = { x: 0, y: 0, torque: 0 };
 const craft = () => ({ ...LAUNCH, ax: 0, ay: 0, fx: 0, fy: 0, torque: 0 });
@@ -29,25 +28,6 @@ test('coasting preserves momentum, mass scales acceleration, and inertia scales 
   integrate(a, { x: 500, y: 0, torque: 100 }, { ...defaults, lag: 0 }, zeroForce, STEP);
   integrate(b, { x: 500, y: 0, torque: 100 }, { ...defaults, lag: 0, mass: 1000, inertia: 3200 }, zeroForce, STEP);
   close(a.ax, 2 * b.ax); close(a.omega, 2 * b.omega);
-});
-
-test('the entrance follows a curved approach in depth and finishes at the observer', () => {
-  for (const [width, height] of [[1440, 1100], [390, 844]]) {
-    const origin = { x: width / 2 - 20, y: height / 2 + 30 };
-    const first = approachPose(0, origin, width, height), last = approachPose(1, origin, width, height);
-    close(first.x, origin.x); close(first.y, origin.y);
-    close(last.x, width / 2); close(last.y, height / 2);
-    let previous = first, excursion = 0;
-    for (let i = 1; i <= 120; i++) {
-      const pose = approachPose(i / 120, origin, width, height);
-      assert.ok(pose.depth < previous.depth && pose.scale > previous.scale);
-      assert.ok(Object.values(pose).every(Number.isFinite));
-      excursion = Math.max(excursion, Math.hypot(pose.x - origin.x, pose.y - origin.y)); previous = pose;
-    }
-    assert.ok(excursion > width * .15, 'the approach must travel visibly across the view');
-    const frames = approachFrames(origin, width, height);
-    close(frames[0].opacity, 0); close(frames.at(-1).opacity, 0);
-  }
 });
 
 test('balanced control keeps moving past intermediate waypoints and brakes at the destination', () => {
